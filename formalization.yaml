@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: Erdős Problem 1039 — Linear Inradius Lower Bound for Polynomial Lemniscates
+  description: Lean 4 formalization by Gemini Neon of Erdos1039.erdos_1039,
+    Erdos1039.erdos_1039.variants.pommerenke, and Erdos1039.erdos_1039.variants.klr
+    from google-deepmind/formal-conjectures, proving via Blaschke kernel-product
+    estimates and the matched-product inequality that the unit lemniscate of any
+    degree-n monic polynomial with roots in the closed unit disc contains a zero-centered
+    open disc of radius 2^(1/n) - 1 > (log 2) / n.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CV
+  - math.CA
+  msc2020:
+  - 30C10
+  - 30C15
+sources:
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  location: J. Analyse Math. 6 (1958), 125–148
+  type: paper
+  relationship: background
+  note: Posed Erdős Problem 1039 asking whether the lemniscate inradius satisfies rho(f) >> 1/n.
+- title: On metric properties of complex polynomials
+  authors:
+  - Christian Pommerenke
+  location: Michigan Math. J. 8 (1961), 97–115
+  type: paper
+  relationship: background
+  note: Proved the earlier lower bound rho(f) >= 1/(2 e n^2).
+- title: On the area of polynomial lemniscates
+  authors:
+  - Manjunath Krishnapur
+  - Erik Lundberg
+  - Koushik Ramachandran
+  location: arXiv:2503.18270 (2025)
+  type: paper
+  relationship: background
+  note: Proved the earlier lower bound rho(f) >> 1/(n sqrt(log n)).
+- title: "From log 2 to pi/2: the sharp asymptotic inradius of polynomial lemniscates"
+  authors:
+  - Dong Qiu
+  location: arXiv:2609.06461 (2026)
+  type: paper
+  relationship: formalizes
+  note: Section 2 exposition of the Blaschke kernel-product and matched-product proof (following Price, Sothanaphan, and Bloom 2026) yielding rho(f) >= 2^(1/n) - 1 > (log 2)/n.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1039.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1039.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos1039.erdos_1039, Erdos1039.erdos_1039.variants.pommerenke, Erdos1039.erdos_1039.variants.klr.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1039.lean
+  relationship: adapts
+  note: Adapted all three lower-bound statements of Erdős Problem 1039 for the standalone challenge.
+status:
+  scope: "Lean 4 formalization by Gemini Neon of Erdos1039.erdos_1039,
+    Erdos1039.erdos_1039.variants.pommerenke, and Erdos1039.erdos_1039.variants.klr
+    from google-deepmind/formal-conjectures."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos1039
+  statements:
+  - name: erdos_1039
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1039.lean.
+  - name: erdos_1039.variants.pommerenke
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1039.lean.
+  - name: erdos_1039.variants.klr
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1039.lean.

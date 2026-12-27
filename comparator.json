@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1039.erdos_1039",
+    "Erdos1039.erdos_1039.variants.pommerenke",
+    "Erdos1039.erdos_1039.variants.klr"
+  ],
+  "enable_nanoda": false
+}
