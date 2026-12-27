@@ -6,5 +6,10 @@
     "Erdos1039.erdos_1039.variants.pommerenke",
     "Erdos1039.erdos_1039.variants.klr"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
